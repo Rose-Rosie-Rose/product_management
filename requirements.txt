@@ -4,3 +4,4 @@ pymysql
 cryptography
 python-multipart
 jinja2
+python-dotenv
