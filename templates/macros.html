@@ -1,0 +1,4 @@
+{% macro stock_badge(stock) %} {% set status = stock|stock_status %} {% set
+badge = {"품절": "out", "부족": "low", "정상": "ok"} %}
+<span class="badge {{ badge[status] }}">{{ status }}</span>
+{% endmacro %}

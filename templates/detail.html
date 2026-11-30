@@ -1,6 +1,6 @@
-{% extends "base.html" %} {% block title %}{{ product.name }}{% endblock %} {%
-block content %} {% set badge = {"품절": "out", "부족": "low", "정상": "ok"} %}
-{% set status = product.stock|stock_status %}
+{% extends "base.html" %} {% from "macros.html" import stock_badge %} {% block
+title %}{{ product.name }}{% endblock %} {% block content %} {% set badge =
+{"품절": "out", "부족": "low", "정상": "ok"} %}
 
 <h2>상품 정보</h2>
 <table>
@@ -18,10 +18,7 @@ block content %} {% set badge = {"품절": "out", "부족": "low", "정상": "ok
   </tr>
   <tr>
     <th>재고</th>
-    <td>
-      {{ product.stock }}개
-      <span class="badge {{ badge[status] }}">{{ status }}</span>
-    </td>
+    <td>{{ product.stock }}개 {{ stock_badge(product.stock) }}</td>
   </tr>
   <tr>
     <th>재고 금액</th>

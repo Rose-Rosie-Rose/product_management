@@ -1,5 +1,5 @@
-{% extends "base.html" %} {% block title %}상품 목록{% endblock %} {% block
-content %}
+{% extends "base.html" %} {% from "macros.html" import stock_badge %} {% block
+title %}상품 목록{% endblock %} {% block content %}
 <h2>상품 목록 ({{ products|length }}개)</h2>
 
 {# method="get" → /?q=검색어 (main.py의 page_index(q=...)로 전달) #}
@@ -9,8 +9,7 @@ content %}
   {% if q %}<a href="/">전체 보기</a>{% endif %}
 </form>
 
-{# 재고 상태별 배지 색상 #} {% set badge = {"품절": "out", "부족": "low",
-"정상": "ok"} %} {% if products %}
+{# 재고 상태별 배지 색상 #} {% if products %}
 <table>
   <tr>
     <th>코드</th>
@@ -19,13 +18,13 @@ content %}
     <th>재고</th>
     <th>상태</th>
   </tr>
-  {% for p in products %} {% set status = p.stock|stock_status %}
+  {% for p in products %}
   <tr>
     <td>{{ p.code }}</td>
     <td><a href="/products/{{ p.id }}">{{ p.name }}</a></td>
     <td class="num">{{ p.price|won }}</td>
     <td class="num">{{ p.stock }}</td>
-    <td><span class="badge {{ badge[status] }}">{{ status }}</span></td>
+    <td>{{ stock_badge(p.stock) }}</td>
   </tr>
   {% endfor %}
 </table>
