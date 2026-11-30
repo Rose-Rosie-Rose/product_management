@@ -1,1 +1,22 @@
-<!--base html-->
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}상품 재고 관리{% endblock %}</title>
+    <link rel="stylesheet" href="../static/style.css" />
+    <script src="../static/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" style="margin-left: 0">상품 재고 관리</a>
+      <nav><a href="/">상품 목록</a><a href="/products/new">상품 등록</a></nav>
+    </header>
+
+    {# 성공 메시지 / 에러 메시지 공통 표시 #} {% if msg %}
+    <div class="msg">{{ msg }}</div>
+    {% endif %} {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %} {% block content %}{% endblock %}
+  </body>
+</html>
