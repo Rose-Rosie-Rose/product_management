@@ -44,5 +44,6 @@ def init_db():
         conn.commit()
 
     with get_connection() as conn:
-        pass
-        
+        with conn.cursor() as cur:
+            cur.execute(CREATE_PRODUCT_TABLE)
+        conn.commit()
