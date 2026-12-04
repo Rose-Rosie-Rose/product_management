@@ -2,6 +2,7 @@ import pymysql
 from fastapi import HTTPException
 
 from app.crud import (
+    db_create_product,
     db_decrease_stock,
     db_delete_product,
     db_get_product,
@@ -45,7 +46,7 @@ def change_price(product_id: int, price: int) -> None:
 # 상품 등록 함수
 def create_product(data: ProductCreate) -> int:
     try:
-        return create_product(data.code, data.name, data.price, data.stock)
+        return db_create_product(data.code, data.name, data.price, data.stock)
     except pymysql.err.IntegrityError:
         raise HTTPException(
             status_code=409,

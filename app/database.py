@@ -19,7 +19,7 @@ def get_db():
 CREATE_PRODUCT_TABLE = """
     CREATE TABLE IF NOT EXISTS product (
         id INT AUTO_INCREMENT,
-        cod VARCHAR(7) NOT NULL,
+        code VARCHAR(7) NOT NULL,
         name VARCHAR(100) NOT NULL,
         price INT NOT NULL,
         stock INT NOT NULL DEFAULT 0,
