@@ -15,4 +15,5 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="상품 재고 관리", lifespan=lifespan)
 app.include_router(products_api.router)
+app.include_router(products_pages.router)
 app.mount("/static", StaticFiles(directory="static"), name="static")
