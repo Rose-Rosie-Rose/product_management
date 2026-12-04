@@ -6,7 +6,9 @@ SELECT_COLUMNS = "id, code, name, price, stock, created_at, updated_at"
 # 상품 조회 함수
 def db_get_product(product_id: int):
     with get_connection() as conn, conn.cursor() as cur:
-        cur.execute(f"SELECT {SELECT_COLUMNS} FROM product WHERE id = %s", (product_id))
+        cur.execute(
+            f"SELECT {SELECT_COLUMNS} FROM product WHERE id = %s", (product_id,)
+        )
 
         return cur.fetchone()
 
