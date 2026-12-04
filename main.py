@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from app.database import init_db
-from app.routers import products_api
+from app.routers import products_api, products_pages
 
 
 @asynccontextmanager
